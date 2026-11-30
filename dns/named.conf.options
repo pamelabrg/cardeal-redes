@@ -1,0 +1,18 @@
+options {
+    directory "/var/cache/bind";
+
+    listen-on { any; };
+    listen-on-v6 { none; };
+
+    // Só a LAN e o próprio servidor podem consultar e usar recursão
+    allow-query     { localhost; 192.168.10.0/24; };
+    allow-recursion { localhost; 192.168.10.0/24; };
+    recursion yes;
+
+    // nomes de fora vao para o google/cloudflare
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    forward only;
+
+    // sem validacao DNSSEC (dava erro atras do NAT do VirtualBox)
+    dnssec-validation no;
+};
